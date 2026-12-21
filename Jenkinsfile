@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,21 +16,19 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"C:/Users/Adm/AppData/Local/Programs/Python/Python314/python.exe" app.py'
+                bat '"C:\\Users\\Adm\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" app.py'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
-                bat "C:\\Users\\Adm\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
+                bat '"C:\\Users\\Adm\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-               
+                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
             }
         }
     }
@@ -37,6 +36,10 @@ pipeline {
     post {
         success {
             echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+        }
+
+        failure {
+            echo "Pipeline failed! Please check the Jenkins console output."
         }
     }
 }
