@@ -22,7 +22,7 @@ pipeline {
         stage('3. Build & Tag Docker Image') {
             steps {
                 bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
-                bat "C:\Users\Adm\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe"
+                bat "C:\\Users\\Adm\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"
             }
         }
 
